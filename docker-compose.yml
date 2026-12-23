@@ -55,6 +55,9 @@ services:
       TZ: ${TIMEZONE}
       N8N_RUNNERS_ENABLED: "true"
       N8N_ENFORCE_SETTINGS_FILE_PERMISSIONS: "true"
+      N8N_BLOCK_ENV_ACCESS_IN_NODE: "false"
+      NODE_FUNCTION_ALLOW_BUILTIN: crypto
+      ACCESS_CODE_KEY: ${ACCESS_CODE_KEY}
     labels:
       - traefik.enable=true
       - traefik.http.routers.n8n.rule=Host(`${N8N_DOMAIN}`)
